@@ -190,7 +190,7 @@ export default function Home() {
                 <article
                   key={msg.id}
                   style={{ "--tilt": `${tiltOf(msg.id)}deg` } as CSSProperties}
-                  className={`relative mb-5 break-inside-avoid rotate-[var(--tilt)] rounded-sm ${color.bg} p-5 pt-7 shadow-[0_3px_10px_rgba(0,0,0,0.1)] transition-transform duration-200 hover:rotate-0 hover:scale-[1.02] hover:shadow-[0_8px_18px_rgba(0,0,0,0.15)]`}
+                  className={`relative mb-5 break-inside-avoid rotate-[var(--tilt)] note-in rounded-sm ${color.bg} p-5 pt-7 shadow-[0_3px_10px_rgba(0,0,0,0.1)] transition-transform duration-200 hover:rotate-0 hover:scale-[1.02] hover:shadow-[0_8px_18px_rgba(0,0,0,0.15)]`}
                 >
                   {/* 顶部胶带 */}
                   <div

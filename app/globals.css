@@ -24,3 +24,31 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* 新便签弹入动画：scale 0.7 → 1.05 → 1。
+   关键帧里保留 rotate(var(--tilt))，使倾斜与缩放同时过渡；
+   动画结束后不 fill，transform 回退到便签自身的 rotate-[var(--tilt)]，hover 回正仍有效。 */
+@keyframes note-in {
+  0% {
+    transform: rotate(var(--tilt, 0deg)) scale(0.7);
+    opacity: 0;
+  }
+  60% {
+    transform: rotate(var(--tilt, 0deg)) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--tilt, 0deg)) scale(1);
+    opacity: 1;
+  }
+}
+
+.note-in {
+  animation: note-in 320ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note-in {
+    animation: none;
+  }
+}
